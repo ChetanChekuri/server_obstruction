@@ -8,7 +8,7 @@
 #
 # Every dependency installs from a wheel; no OS packages are needed.
 
-FROM registry.access.redhat.com/hi/python:3.15-builder@sha256:23946f7165034bad4723463340035f11ed3d2a3fa135a783dd81b02dba03982f AS build
+FROM registry.access.redhat.com/hi/python:3.15-builder@sha256:d37fe6454ffd363a8983c2b6742a8cead13d04222990d807e574eb7ced0503f8 AS build
 
 # The builder image runs as 65532 too; installing into /opt needs root.
 USER 0
@@ -20,7 +20,7 @@ COPY requirements-prod.txt /tmp/requirements-prod.txt
 RUN /opt/venv/bin/pip install --no-cache-dir -r /tmp/requirements-prod.txt \
     && /opt/venv/bin/pip uninstall -y pip
 
-FROM registry.access.redhat.com/hi/python:3.15@sha256:1dfb8bdd9b05a2cdb009bedba35d511442abbf162efd7dfce75530b6f0c903cc
+FROM registry.access.redhat.com/hi/python:3.15@sha256:7ce8a7370b39a973a1daa80c0642e9550de2e379062186f0a6587f5a5040a7c0
 
 COPY --from=build /opt/venv /opt/venv
 # Copied as root-owned files, so the runtime user cannot modify them; the
