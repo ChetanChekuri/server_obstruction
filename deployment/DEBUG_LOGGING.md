@@ -427,7 +427,7 @@ docker logs obstruction-server --tail 1  # Force output
 - **Application logs:** Check `src/server/services/logging.py` for logging implementation
 - **Environment variables:** See `.env.production` and `.env.docker` for all options
 - **Flask debug mode:** https://flask.palletsprojects.com/en/latest/debugging/
-- **Gunicorn logging:** https://docs.gunicorn.org/en/stable/settings.html#logging
+- **Gunicorn logging:** https://gunicorn.org/reference/settings/#logging
 
 ---
 
